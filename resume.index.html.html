@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohammed Ashraf — Full Stack &amp; AI Automation Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0d1220;
+    --surface: #161d2e;
+    --surface-2: #1d2740;
+    --border: #2a3550;
+    --text: #e7ecf5;
+    --muted: #8c97b3;
+    --accent: #f2b84b;
+    --accent-2: #4fd1c5;
+    --radius: 10px;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  body::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(140,151,179,0.10) 1px, transparent 1px);
+    background-size: 26px 26px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; }
+
+  /* ---------- NAV ---------- */
+  header.nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(13,18,32,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1080px; margin: 0 auto; padding: 18px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo {
+    font-family: var(--mono); font-size: 15px; letter-spacing: 0.5px;
+    display: flex; align-items: center; gap: 8px; color: var(--text);
+  }
+  .logo .dot { width: 7px; height: 7px; border-radius: 2px; background: var(--accent); display:inline-block; }
+  nav.links { display: flex; gap: 28px; font-family: var(--mono); font-size: 13px; }
+  nav.links a { color: var(--muted); transition: color .2s; position: relative; }
+  nav.links a:hover { color: var(--accent-2); }
+  .nav-toggle { display: none; background: none; border: 1px solid var(--border); color: var(--text); width: 38px; height: 38px; border-radius: 8px; font-size: 18px; cursor: pointer; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    padding: 110px 0 90px;
+    position: relative;
+  }
+  .eyebrow {
+    font-family: var(--mono); font-size: 13px; color: var(--accent-2);
+    letter-spacing: 1.5px; text-transform: uppercase;
+    display: flex; align-items: center; gap: 10px; margin-bottom: 22px;
+  }
+  .eyebrow::before { content:""; width: 22px; height: 1px; background: var(--accent-2); }
+
+  h1.name {
+    font-family: var(--display); font-weight: 700;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    line-height: 1.05; letter-spacing: -1px;
+    margin-bottom: 18px;
+  }
+  h1.name .accent { color: var(--accent); }
+
+  .role-line {
+    font-family: var(--mono); font-size: clamp(14px, 2vw, 17px);
+    color: var(--muted); margin-bottom: 34px; max-width: 640px;
+  }
+  .role-line b { color: var(--text); font-weight: 500; }
+
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 64px; }
+  .btn {
+    font-family: var(--mono); font-size: 13px; padding: 12px 20px;
+    border-radius: 8px; border: 1px solid var(--border);
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: all .2s;
+  }
+  .btn.primary { background: var(--accent); color: #12141c; border-color: var(--accent); font-weight: 500; }
+  .btn.primary:hover { background: #ffce6f; }
+  .btn.ghost:hover { border-color: var(--accent-2); color: var(--accent-2); }
+
+  /* ---------- WORKFLOW DIAGRAM (signature element) ---------- */
+  .flow-wrap {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, var(--surface), var(--bg));
+    padding: 28px clamp(10px, 4vw, 40px) 34px;
+    overflow-x: auto;
+  }
+  .flow-label {
+    font-family: var(--mono); font-size: 11px; color: var(--muted);
+    letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px;
+  }
+  svg.flow { width: 100%; height: auto; min-width: 560px; display: block; }
+  .node-box { fill: var(--surface-2); stroke: var(--border); stroke-width: 1; }
+  .node-title { font-family: var(--mono); font-size: 13px; fill: var(--text); font-weight: 500; }
+  .node-sub { font-family: var(--mono); font-size: 10.5px; fill: var(--muted); }
+  .port { fill: var(--bg); stroke: var(--accent-2); stroke-width: 1.5; }
+  .port.active { fill: var(--accent); stroke: var(--accent); }
+  .connector {
+    stroke: var(--accent-2); stroke-width: 1.5; fill: none;
+    stroke-dasharray: 5 5;
+    animation: flow 1.4s linear infinite;
+    opacity: 0.75;
+  }
+  @keyframes flow { to { stroke-dashoffset: -20; } }
+
+  /* ---------- SECTION SHARED ---------- */
+  section { padding: 78px 0; border-top: 1px solid var(--border); }
+  .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 42px; }
+  .sec-num { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+  h2.sec-title { font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.5px; }
+  .sec-line { flex: 1; height: 1px; background: var(--border); }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; }
+  .about-text { color: var(--muted); font-size: 15.5px; max-width: 56ch; }
+  .about-text b { color: var(--text); font-weight: 500; }
+  .fact-list { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; height: fit-content; }
+  .fact { display: flex; justify-content: space-between; padding: 14px 18px; font-size: 13.5px; border-bottom: 1px solid var(--border); }
+  .fact:last-child { border-bottom: none; }
+  .fact span:first-child { color: var(--muted); font-family: var(--mono); font-size: 12px; }
+  .fact span:last-child { color: var(--text); text-align: right; }
+
+  /* ---------- EXPERIENCE ---------- */
+  .exp-card {
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 30px 32px; background: var(--surface);
+    position: relative;
+  }
+  .exp-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+  .exp-role { font-family: var(--display); font-size: 19px; font-weight: 600; }
+  .exp-org { color: var(--accent-2); font-family: var(--mono); font-size: 13.5px; margin-top: 4px; }
+  .exp-date { font-family: var(--mono); font-size: 12.5px; color: var(--muted); border: 1px solid var(--border); padding: 5px 10px; border-radius: 6px; white-space: nowrap; }
+  ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  ul.bullets li { padding-left: 20px; position: relative; color: var(--muted); font-size: 14.5px; }
+  ul.bullets li::before { content: "›"; position: absolute; left: 0; color: var(--accent); font-family: var(--mono); }
+
+  /* ---------- PROJECTS ---------- */
+  .proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .proj-card {
+    border: 1px solid var(--border); border-radius: var(--radius);
+    background: var(--surface); padding: 26px 26px 24px;
+    display: flex; flex-direction: column; gap: 14px;
+    transition: border-color .2s, transform .2s;
+  }
+  .proj-card:hover { border-color: var(--accent-2); transform: translateY(-3px); }
+  .proj-head { display: flex; justify-content: space-between; align-items: flex-start; }
+  .proj-title { font-family: var(--display); font-size: 17.5px; font-weight: 600; }
+  .proj-arrow { color: var(--muted); font-size: 18px; transition: color .2s, transform .2s; }
+  .proj-card:hover .proj-arrow { color: var(--accent); transform: translate(2px,-2px); }
+  .proj-desc { color: var(--muted); font-size: 14px; flex: 1; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-family: var(--mono); font-size: 11px; color: var(--accent-2);
+    border: 1px solid var(--border); padding: 4px 9px; border-radius: 5px;
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skill-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+  .skill-node {
+    border: 1px solid var(--border); border-radius: var(--radius);
+    background: var(--surface); padding: 20px;
+  }
+  .skill-node-head { display: flex; align-items: center; gap: 9px; margin-bottom: 14px; }
+  .skill-port { width: 8px; height: 8px; border-radius: 2px; background: var(--accent-2); flex-shrink: 0; }
+  .skill-node-title { font-family: var(--mono); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text); }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip { font-size: 12.5px; padding: 5px 11px; border-radius: 999px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-list { display: flex; flex-direction: column; }
+  .edu-row {
+    display: grid; grid-template-columns: 130px 1fr auto; gap: 18px; align-items: center;
+    padding: 18px 0; border-bottom: 1px solid var(--border);
+  }
+  .edu-row:last-child { border-bottom: none; }
+  .edu-year { font-family: var(--mono); font-size: 12.5px; color: var(--accent); }
+  .edu-name { font-weight: 500; font-size: 15px; }
+  .edu-school { color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+  .edu-score { font-family: var(--mono); font-size: 12.5px; color: var(--accent-2); text-align: right; white-space: nowrap; }
+
+  /* ---------- CERTS + LANG ---------- */
+  .cert-lang-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; }
+  .cert-list { display: flex; flex-direction: column; gap: 12px; }
+  .cert-item { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); }
+  .cert-item .mark { color: var(--accent); font-family: var(--mono); font-size: 13px; }
+  .lang-chips { display: flex; flex-direction: column; gap: 10px; }
+  .lang-row { display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; }
+  .lang-name { font-size: 14px; }
+  .lang-bar { width: 90px; height: 5px; background: var(--surface-2); border-radius: 3px; overflow: hidden; }
+  .lang-bar span { display:block; height: 100%; background: var(--accent-2); }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 70px 0 40px;
+  }
+  .contact-inner { text-align: center; margin-bottom: 60px; }
+  .contact-eyebrow { font-family: var(--mono); color: var(--accent-2); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 16px; }
+  h2.contact-title { font-family: var(--display); font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 600; margin-bottom: 30px; }
+  .contact-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  .foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+  @media (max-width: 760px) {
+    nav.links { display: none; }
+    .about-grid, .proj-grid, .cert-lang-grid { grid-template-columns: 1fr; }
+    .edu-row { grid-template-columns: 1fr; row-gap: 4px; }
+    .edu-score { text-align: left; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .connector { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="logo"><span class="dot"></span>MOHAMMED ASHRAF</div>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" style="border-top:none; padding-top:110px;">
+    <div class="eyebrow">Rajahmundry, Andhra Pradesh</div>
+    <h1 class="name">Mohammed Ashraf<span class="accent">.</span></h1>
+    <p class="role-line">
+      <b>BCA student</b> building full-stack web apps and wiring them together with
+      <b>AI-driven automation</b> — prompt engineering, n8n workflows, and clean code in between.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn primary" href="#projects">View projects</a>
+      <a class="btn ghost" href="mailto:md2950052@gmail.com">Email me</a>
+      <a class="btn ghost" href="tel:+917702981364">+91 7702981364</a>
+    </div>
+
+    <div class="flow-wrap">
+      <div class="flow-label">// how a build moves through my process</div>
+      <svg class="flow" viewBox="0 0 900 140" xmlns="http://www.w3.org/2000/svg">
+        <!-- connectors -->
+        <path class="connector" d="M150,70 H255" />
+        <path class="connector" d="M420,70 H525" />
+        <path class="connector" d="M690,70 H795" />
+
+        <!-- Node 1: LEARN -->
+        <rect class="node-box" x="20" y="35" width="130" height="70" rx="9"/>
+        <circle class="port active" cx="20" cy="70" r="4"/>
+        <circle class="port" cx="150" cy="70" r="4"/>
+        <text class="node-title" x="38" y="68">Learn</text>
+        <text class="node-sub" x="38" y="86">BCA · Python · SQL</text>
+
+        <!-- Node 2: BUILD -->
+        <rect class="node-box" x="255" y="35" width="165" height="70" rx="9"/>
+        <circle class="port active" cx="255" cy="70" r="4"/>
+        <circle class="port" cx="420" cy="70" r="4"/>
+        <text class="node-title" x="273" y="68">Build</text>
+        <text class="node-sub" x="273" y="86">HTML · CSS · JS · MySQL</text>
+
+        <!-- Node 3: AUTOMATE -->
+        <rect class="node-box" x="525" y="35" width="165" height="70" rx="9"/>
+        <circle class="port active" cx="525" cy="70" r="4"/>
+        <circle class="port" cx="690" cy="70" r="4"/>
+        <text class="node-title" x="543" y="68">Automate</text>
+        <text class="node-sub" x="543" y="86">n8n · AI agents · prompts</text>
+
+        <!-- Node 4: DEPLOY -->
+        <rect class="node-box" x="795" y="35" width="85" height="70" rx="9"/>
+        <circle class="port active" cx="795" cy="70" r="4"/>
+        <text class="node-title" x="813" y="68">Ship</text>
+        <text class="node-sub" x="813" y="86">Vercel</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">About</h2><div class="sec-line"></div></div>
+    <div class="about-grid">
+      <p class="about-text">
+        I'm a <b>Bachelor of Computer Applications</b> student at Godavari Global University, currently in my
+        internship year, with hands-on experience across <b>full-stack web development</b>,
+        <b>AI prompt engineering</b>, and <b>workflow automation</b>. I like the space where a working
+        interface meets a system quietly doing the repetitive work behind it — building the front end,
+        then teaching an n8n workflow or an AI agent to handle what shouldn't need a human every time.
+        Strong on analytical thinking, communication, and shipping things that actually run in production.
+      </p>
+      <div class="fact-list">
+        <div class="fact"><span>LOCATION</span><span>Rajahmundry, AP, India</span></div>
+        <div class="fact"><span>DEGREE</span><span>BCA, 2024 – 2027</span></div>
+        <div class="fact"><span>CGPA</span><span>8.05 (previous sem)</span></div>
+        <div class="fact"><span>FOCUS</span><span>Full Stack + AI Automation</span></div>
+        <div class="fact"><span>EMAIL</span><span>md2950052@gmail.com</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">Experience</h2><div class="sec-line"></div></div>
+    <div class="exp-card">
+      <div class="exp-top">
+        <div>
+          <div class="exp-role">Full Stack Web Development &amp; AI Prompt Engineering Intern</div>
+          <div class="exp-org">VedX Solutions</div>
+        </div>
+        <div class="exp-date">Mar 2026 – Jul 2026</div>
+      </div>
+      <ul class="bullets">
+        <li>Developed responsive web applications using HTML, CSS, JavaScript, and MySQL.</li>
+        <li>Built front-end interfaces and integrated back-end functionality end to end.</li>
+        <li>Created AI-powered workflows using prompt engineering and n8n.</li>
+        <li>Collaborated using Git, GitHub, and Vercel for version control and deployment.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">Projects</h2><div class="sec-line"></div></div>
+    <div class="proj-grid">
+      <a class="proj-card" href="https://health-guard-vert-nine.vercel.app" target="_blank" rel="noopener">
+        <div class="proj-head">
+          <div class="proj-title">HealthGuard</div>
+          <div class="proj-arrow">↗</div>
+        </div>
+        <p class="proj-desc">Healthcare management platform for appointment booking, prescription management, and medication tracking.</p>
+        <div class="tag-row">
+          <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span>
+        </div>
+      </a>
+      <a class="proj-card" href="https://ashraf-one.vercel.app" target="_blank" rel="noopener">
+        <div class="proj-head">
+          <div class="proj-title">Media Gallery</div>
+          <div class="proj-arrow">↗</div>
+        </div>
+        <p class="proj-desc">Responsive image gallery site with categorized media browsing and smooth navigation.</p>
+        <div class="tag-row">
+          <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">Skills</h2><div class="sec-line"></div></div>
+    <div class="skill-groups">
+      <div class="skill-node">
+        <div class="skill-node-head"><span class="skill-port"></span><span class="skill-node-title">Programming</span></div>
+        <div class="chip-row"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript</span></div>
+      </div>
+      <div class="skill-node">
+        <div class="skill-node-head"><span class="skill-port"></span><span class="skill-node-title">Database</span></div>
+        <div class="chip-row"><span class="chip">MySQL</span></div>
+      </div>
+      <div class="skill-node">
+        <div class="skill-node-head"><span class="skill-port"></span><span class="skill-node-title">AI &amp; Automation</span></div>
+        <div class="chip-row"><span class="chip">AI Agents (n8n)</span><span class="chip">Workflow Automation</span><span class="chip">Prompt Engineering</span></div>
+      </div>
+      <div class="skill-node">
+        <div class="skill-node-head"><span class="skill-port"></span><span class="skill-node-title">Developer Tools</span></div>
+        <div class="chip-row"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Vercel</span></div>
+      </div>
+      <div class="skill-node">
+        <div class="skill-node-head"><span class="skill-port"></span><span class="skill-node-title">Microsoft Office</span></div>
+        <div class="chip-row"><span class="chip">Excel</span><span class="chip">Word</span><span class="chip">PowerPoint</span></div>
+      </div>
+      <div class="skill-node">
+        <div class="skill-node-head"><span class="skill-port"></span><span class="skill-node-title">Creative Tools</span></div>
+        <div class="chip-row"><span class="chip">Premiere Pro</span><span class="chip">After Effects</span><span class="chip">Canva</span><span class="chip">CapCut</span></div>
+      </div>
+      <div class="skill-node" style="grid-column: 1 / -1;">
+        <div class="skill-node-head"><span class="skill-port"></span><span class="skill-node-title">Soft Skills</span></div>
+        <div class="chip-row"><span class="chip">Communication</span><span class="chip">Team Management</span><span class="chip">Leadership</span><span class="chip">Problem Solving</span><span class="chip">Time Management</span><span class="chip">Adaptability</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">Education</h2><div class="sec-line"></div></div>
+    <div class="edu-list">
+      <div class="edu-row">
+        <div class="edu-year">2024 – 2027</div>
+        <div>
+          <div class="edu-name">Bachelor of Computer Applications (BCA) — Pursuing</div>
+          <div class="edu-school">Godavari Global University, Rajahmundry</div>
+        </div>
+        <div class="edu-score">CGPA 8.05</div>
+      </div>
+      <div class="edu-row">
+        <div class="edu-year">2024</div>
+        <div>
+          <div class="edu-name">Senior Secondary (Class XII)</div>
+          <div class="edu-school">Kendriya Vidyalaya, Nasirabad, Rajasthan</div>
+        </div>
+        <div class="edu-score">64%</div>
+      </div>
+      <div class="edu-row">
+        <div class="edu-year">2023</div>
+        <div>
+          <div class="edu-name">Secondary School (Class X)</div>
+          <div class="edu-school">Delhi Public School, Ajmer, Rajasthan</div>
+        </div>
+        <div class="edu-score">60%</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS + LANGUAGES -->
+  <section id="certifications">
+    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">Certifications &amp; Languages</h2><div class="sec-line"></div></div>
+    <div class="cert-lang-grid">
+      <div class="cert-list">
+        <div class="cert-item"><span class="mark">›</span>AWS AI &amp; ML Fundamentals</div>
+        <div class="cert-item"><span class="mark">›</span>AWS Solutions Architecture Job Simulation</div>
+        <div class="cert-item"><span class="mark">›</span>Deloitte Technology Job Simulation</div>
+        <div class="cert-item"><span class="mark">›</span>Coddy Tech — HTML Fundamentals</div>
+        <div class="cert-item"><span class="mark">›</span>SkillUp — Kali Linux Basics</div>
+      </div>
+      <div class="lang-chips">
+        <div class="lang-row"><span class="lang-name">English</span><div class="lang-bar"><span style="width:95%"></span></div></div>
+        <div class="lang-row"><span class="lang-name">Hindi</span><div class="lang-bar"><span style="width:95%"></span></div></div>
+        <div class="lang-row"><span class="lang-name">Telugu</span><div class="lang-bar"><span style="width:95%"></span></div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-inner">
+      <div class="contact-eyebrow">Get in touch</div>
+      <h2 class="contact-title">Let's build something<br>that runs itself.</h2>
+      <div class="contact-links">
+        <a class="btn primary" href="mailto:md2950052@gmail.com">md2950052@gmail.com</a>
+        <a class="btn ghost" href="tel:+917702981364">+91 7702981364</a>
+        <a class="btn ghost" href="#" id="linkedin-link">LinkedIn</a>
+        <a class="btn ghost" href="#" id="portfolio-link">Portfolio</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Mohammed Ashraf</span>
+      <span>Rajahmundry, Andhra Pradesh, India</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile-friendly nav: smooth scroll already handled via CSS; close any focus outlines on click for touch devices
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      const id = link.getAttribute('href');
+      if (id.length > 1) {
+        e.preventDefault();
+        document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
